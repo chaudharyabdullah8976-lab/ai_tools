@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AI Text Generator</title>
+<style>
+body { font-family: Arial; background:#111; color:white; text-align:center; padding:20px; }
+input, button { padding:10px; margin:10px 0; width:80%; max-width:400px; border-radius:5px; border:none; }
+button { background:#00c3ff; color:black; font-weight:bold; cursor:pointer; }
+button:hover { background:#00a2d6; }
+.output { background:#222; padding:15px; margin-top:20px; border-radius:5px; min-height:50px; }
+a { color:#00c3ff; display:block; margin-top:20px; text-decoration:none; }
+</style>
+</head>
+<body>
+
+<h2>AI Text Generator</h2>
+
+<input type="text" id="promptInput" placeholder="Enter your text...">
+<button onclick="generateText()">Generate</button>
+
+<div class="output" id="textOutput">Your generated text will appear here</div>
+
+<a href="index.html">← Back to Homepage</a>
+
+<script>
+function generateText() {
+  const input = document.getElementById('promptInput').value.trim();
+  if(!input) { alert('Enter text!'); return; }
+
+  const examples = [
+    `AI Output: ${input} - Example 1`,
+    `AI Output: ${input} - Example 2`,
+    `AI Output: ${input} - Example 3`
+  ];
+
+  const randomIndex = Math.floor(Math.random() * examples.length);
+  document.getElementById('textOutput').innerText = examples[randomIndex];
+}
+</script>
+
+</body>
+</html>
